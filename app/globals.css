@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* تفعيل الوضع الليلي عبر الكلاس .dark (مناسب لأزرار التبديل اليدوي في الهيدر) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* الخلفيات الأساسية - الوضع النهاري */
+  --background: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-elevated: rgba(255, 255, 255, 0.85);
+  
+  /* النصوص */
+  --foreground: #1E242B;
+  --muted-foreground: #525B66;
+  
+  /* الحدود والظلال */
+  --border: #E2E8F0;
+  
+  /* لون الهوية الأساسي (برتقالي وادي سوفت الحيوي) */
+  --brand: #F94E25;
+  --brand-hover: #E03D16;
+  --brand-glow: rgba(249, 78, 37, 0.25);
+}
+
+.dark {
+  /* الخلفيات الأساسية - الوضع الليلي (مطابق لدرجة الفحمي في التصميم المرجعي) */
+  --background: #17191C;
+  --surface: #22252A;
+  --surface-elevated: rgba(34, 37, 42, 0.85);
+  
+  /* النصوص */
+  --foreground: #F8FAFC;
+  --muted-foreground: #9CA3AF;
+  
+  /* الحدود والظلال */
+  --border: #2E3239;
+  
+  /* لون الهوية الأساسي */
+  --brand: #F94E25;
+  --brand-hover: #FF623D;
+  --brand-glow: rgba(249, 78, 37, 0.35);
+}
+
+@theme inline {
+  /* ربط الألوان بكلاسات Tailwind مثل bg-background, text-brand, bg-surface */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-glow: var(--brand-glow);
+
+  /* ربط الخطوط */
+  --font-sans: var(--font-cairo), var(--font-inter), sans-serif;
+  --font-heading: var(--font-cairo), sans-serif;
+  --font-english: var(--font-inter), sans-serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* التوهج الخلفي العام للصفحة بالكامل (Ambient Glow) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 8%, var(--brand-glow) 0%, transparent 42%),
+    radial-gradient(circle at 88% 35%, rgba(249, 78, 37, 0.08) 0%, transparent 45%);
+}
+
+.dark body::before {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(249, 78, 37, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 85% 45%, rgba(249, 78, 37, 0.07) 0%, transparent 50%);
+}
